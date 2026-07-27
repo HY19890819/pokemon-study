@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="宝可梦学习">
+    <meta name="theme-color" content="#FFCB05">
+    <meta name="description" content="以宝可梦为主题的趣味学习与习惯养成工作台">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+    <title>宝可梦学习工作台 - Pokémon Study Hub</title>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="poke-header">
+        <div class="header-left">
+            <div class="logo-area">
+                <div class="pokeball-icon"></div>
+                <h1 class="app-title">宝可梦学习工作台</h1>
+            </div>
+        </div>
+        <nav class="nav-tabs" id="navTabs">
+            <button class="nav-tab active" data-tab="dashboard">
+                <span class="tab-icon">🏠</span>
+                <span class="tab-label">训练中心</span>
+            </button>
+            <button class="nav-tab" data-tab="tasks">
+                <span class="tab-icon">📚</span>
+                <span class="tab-label">学科任务</span>
+            </button>
+            <button class="nav-tab" data-tab="habits">
+                <span class="tab-icon">🌟</span>
+                <span class="tab-label">习惯养成</span>
+            </button>
+            <button class="nav-tab" data-tab="english">
+                <span class="tab-icon">🔤</span>
+                <span class="tab-label">英语</span>
+            </button>
+            <button class="nav-tab" data-tab="speaking">
+                <span class="tab-icon">🎤</span>
+                <span class="tab-label">英语口语 RAZ</span>
+            </button>
+            <button class="nav-tab" data-tab="pokedex">
+                <span class="tab-icon">📱</span>
+                <span class="tab-label">宝可梦图鉴</span>
+                <span class="tab-badge" id="pokedexCount" style="display:none;">0</span>
+            </button>
+        </nav>
+        <div class="header-right">
+            <div class="partner-pokemon" id="partnerDisplay">
+                <span class="partner-sprite">⚡</span>
+                <span class="partner-name">皮卡丘</span>
+                <span class="partner-level">Lv.<span id="partnerLevel">1</span></span>
+            </div>
+            <div class="streak-badge" id="streakBadge">
+                🔥 <span id="streakDays">0</span>天连续
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        
+        <!-- ========== 训练中心 Dashboard ========== -->
+        <section class="tab-content active" id="tab-dashboard">
+            <div class="dashboard-grid">
+                <!-- 今日任务卡片 -->
+                <div class="poke-card mission-card">
+                    <div class="card-header">
+                        <h2>📋 今日任务</h2>
+                        <span class="date-today" id="dateToday"></span>
+                    </div>
+                    <div class="mission-list" id="dailyMissions">
+                        <!-- JS动态填充 -->
+                    </div>
+                    <div class="mission-progress">
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar poke-hp-bar" id="dailyProgressBar"></div>
+                        </div>
+                        <span class="progress-text" id="dailyProgressText">0/5 完成</span>
+                    </div>
+                </div>
+
+                <!-- 宝可梦伙伴 -->
+                <div class="poke-card partner-card">
+                    <div class="card-header">
+                        <h2>🤝 我的伙伴</h2>
+                    </div>
+                    <div class="partner-display-large">
+                        <div class="partner-animation" id="partnerAnimation">⚡</div>
+                        <div class="partner-info">
+                            <h3 id="partnerNameLarge">皮卡丘</h3>
+                            <p class="partner-motto" id="partnerMotto">"今天也要加油训练哦！"</p>
+                            <div class="exp-bar-wrap">
+                                <div class="exp-bar" id="expBar"></div>
+                            </div>
+                            <span class="exp-text" id="expText">EXP: 0/100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 本周统计 -->
+                <div class="poke-card stats-card">
+                    <div class="card-header">
+                        <h2>📊 本周战绩</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="statTasks">0</span>
+                            <span class="stat-label">完成任务</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="statMinutes">0</span>
+                            <span class="stat-label">学习分钟</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="statStreak">0</span>
+                            <span class="stat-label">连续天数</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="statBadges">0</span>
+                            <span class="stat-label">获得徽章</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 徽章收集 -->
+                <div class="poke-card badges-card">
+                    <div class="card-header">
+                        <h2>🏅 徽章收集</h2>
+                    </div>
+                    <div class="badges-grid" id="badgesGrid">
+                        <!-- JS动态填充 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 学科任务（语文+数学） ========== -->
+        <section class="tab-content" id="tab-tasks">
+            <div class="tasks-layout">
+                <!-- 语文任务 -->
+                <div class="poke-card task-subject-card">
+                    <div class="card-header">
+                        <h2>📖 语文任务</h2>
+                        <div class="card-header-right">
+                            <span class="task-progress-badge" id="chineseTaskProgress">0/4</span>
+                            <button class="poke-btn sm" onclick="App.openTaskManager('chinese')">⚙️ 管理</button>
+                        </div>
+                    </div>
+                    <div class="task-list" id="chineseTaskList">
+                        <!-- JS动态填充 -->
+                    </div>
+                </div>
+
+                <!-- 数学任务 -->
+                <div class="poke-card task-subject-card">
+                    <div class="card-header">
+                        <h2>🔢 数学任务</h2>
+                        <div class="card-header-right">
+                            <span class="task-progress-badge" id="mathTaskProgress">0/4</span>
+                            <button class="poke-btn sm" onclick="App.openTaskManager('math')">⚙️ 管理</button>
+                        </div>
+                    </div>
+                    <div class="task-list" id="mathTaskList">
+                        <!-- JS动态填充 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 习惯养成 ========== -->
+        <section class="tab-content" id="tab-habits">
+            <div class="habits-layout">
+                <div class="poke-card habits-main-card">
+                    <div class="card-header">
+                        <h2>🌟 今日习惯打卡</h2>
+                        <button class="poke-btn sm" onclick="App.openHabitManager()">⚙️ 管理习惯</button>
+                    </div>
+                    <div class="habits-list" id="habitsList">
+                        <!-- JS动态填充 -->
+                    </div>
+                </div>
+                <!-- 习惯统计 -->
+                <div class="poke-card habits-stats-card">
+                    <div class="card-header"><h2>📊 习惯统计</h2></div>
+                    <div class="habits-streak-grid" id="habitsStreakGrid">
+                        <!-- JS动态填充 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 英语 ========== -->
+        <section class="tab-content" id="tab-english">
+            <div class="subject-layout">
+                <div class="subject-sidebar">
+                    <div class="poke-card">
+                        <h3>🔤 英语训练</h3>
+                        <div class="subject-menu">
+                            <button class="subject-btn active" data-sub="english-vocab">📔 单词学习</button>
+                            <button class="subject-btn" data-sub="english-grammar">📐 语法练习</button>
+                            <button class="subject-btn" data-sub="english-reading">📖 阅读理解</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="subject-content" id="englishContent">
+                    <div class="sub-panel active" id="english-vocab">
+                        <div class="poke-card">
+                            <div class="card-header"><h2>📔 单词学习</h2></div>
+                            <div class="vocab-area" id="vocabArea">
+                                <!-- JS填充 -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sub-panel" id="english-grammar">
+                        <div class="poke-card">
+                            <div class="card-header"><h2>📐 语法练习</h2></div>
+                            <div class="grammar-area" id="grammarArea">
+                                <!-- JS填充 -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sub-panel" id="english-reading">
+                        <div class="poke-card">
+                            <div class="card-header"><h2>📖 阅读理解</h2></div>
+                            <div class="eng-reading-area" id="engReadingArea">
+                                <!-- JS填充 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 英语口语 RAZ ========== -->
+        <section class="tab-content" id="tab-speaking">
+            <div class="speaking-layout">
+                <!-- RAZ课程面板 -->
+                <div class="poke-card raz-main-card">
+                    <div class="card-header raz-header">
+                        <h2>🎤 RAZ 英语口语 <span class="level-badge">B级</span></h2>
+                    </div>
+
+                    <!-- 级别选择器 -->
+                    <div class="raz-level-selector" id="razLevelSelector">
+                        <!-- JS动态填充 -->
+                    </div>
+
+                    <!-- 课程导航 -->
+                    <div class="raz-nav">
+                        <button class="poke-btn sm" id="btnPrevLesson">◀ 上一课</button>
+                        <span class="lesson-indicator" id="lessonIndicator">1/8</span>
+                        <button class="poke-btn sm" id="btnNextLesson">下一课 ▶</button>
+                    </div>
+                    
+                    <!-- 计时器区域 -->
+                    <div class="timer-section">
+                        <div class="timer-label">⏱️ 今日口语练习</div>
+                        <div class="timer-display" id="timerDisplay">15:00</div>
+                        <div class="timer-phases">
+                            <div class="timer-phase active" data-phase="teach">
+                                <span class="phase-icon">👂</span>
+                                <span class="phase-name">语音教学</span>
+                                <span class="phase-time">5分钟</span>
+                            </div>
+                            <div class="timer-phase-arrow">→</div>
+                            <div class="timer-phase" data-phase="practice">
+                                <span class="phase-icon">🗣️</span>
+                                <span class="phase-name">跟读练习</span>
+                                <span class="phase-time">5分钟</span>
+                            </div>
+                            <div class="timer-phase-arrow">→</div>
+                            <div class="timer-phase" data-phase="output">
+                                <span class="phase-icon">🎯</span>
+                                <span class="phase-name">自主输出</span>
+                                <span class="phase-time">5分钟</span>
+                            </div>
+                        </div>
+                        <button class="poke-btn primary start-btn" id="btnStartSpeaking">▶️ 开始今日口语训练</button>
+                    </div>
+
+                    <!-- RAZ内容区域 -->
+                    <div class="raz-content" id="razContent">
+                        <div class="raz-title">
+                            <h3 id="razTitle">At the Zoo</h3>
+                            <span class="raz-level" id="razLevelBadge">RAZ Level B</span>
+                        </div>
+                        <div class="raz-passage" id="razPassage">
+                            <!-- JS填充 -->
+                        </div>
+                        <div class="raz-vocabulary" id="razVocabulary">
+                            <h4>📔 本课词汇</h4>
+                            <div class="vocab-list" id="vocabList">
+                                <!-- JS填充 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 语音控制区 -->
+                    <div class="speech-controls" id="speechControls">
+                        <div class="speech-status" id="speechStatus">
+                            <span class="status-dot"></span>
+                            <span id="speechStatusText">准备就绪</span>
+                        </div>
+                        <div class="speech-buttons">
+                            <button class="poke-btn" id="btnListen">👂 听老师读</button>
+                            <button class="poke-btn" id="btnRepeat">🔁 再听一遍</button>
+                            <button class="poke-btn accent" id="btnRecord">🎙️ 我来读</button>
+                            <button class="poke-btn" id="btnSlowDown">🐢 慢速</button>
+                        </div>
+                        <div class="speech-feedback" id="speechFeedback" style="display:none;">
+                            <div class="feedback-stars" id="feedbackStars"></div>
+                            <p id="feedbackMessage"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学习记录 -->
+                <div class="poke-card raz-log-card">
+                    <div class="card-header"><h2>📝 学习记录</h2></div>
+                    <div class="raz-log" id="razLog">
+                        <div class="log-empty">今天还没有练习哦～</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 宝可梦图鉴 & 对战 ========== -->
+        <section class="tab-content" id="tab-pokedex">
+            <!-- 图鉴收集 -->
+            <div class="poke-card">
+                <div class="card-header">
+                    <h2>📱 宝可梦图鉴</h2>
+                    <span class="pokedex-stats-header">已收集: <strong id="caughtCount">0</strong>/24</span>
+                </div>
+                <div class="pokedex-grid" id="pokedexGrid">
+                    <!-- JS动态填充 -->
+                </div>
+            </div>
+
+            <!-- 对战入口 -->
+            <div class="poke-card battle-entry-card" id="battleEntryCard" style="display:none;">
+                <div class="card-header">
+                    <h2>⚔️ 宝可梦对决</h2>
+                    <span id="battleStatus">🔒 条件未满足</span>
+                </div>
+                <div class="battle-entry-content" id="battleEntryContent">
+                    <div class="battle-unlock-info" id="battleLockedInfo">
+                        <p>🔥 连续3天100%完成每日任务即可解锁对决！</p>
+                        <p>当前连续满分天数: <strong id="fullStreakDisplay">0</strong> / 3</p>
+                    </div>
+                    <div id="battleUnlocked" style="display:none;">
+                        <p>🎉 对决已解锁！选择你的宝可梦，挑战野生宝可梦吧！</p>
+                        <button class="poke-btn primary battle-start-btn" id="btnStartBattle">⚔️ 开始对决</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 对战竞技场 (隐藏) -->
+            <div class="poke-card battle-arena-card" id="battleArena" style="display:none;">
+                <div class="card-header">
+                    <h2>⚔️ 宝可梦对决</h2>
+                    <button class="poke-btn sm" id="btnLeaveBattle">🏃 逃跑</button>
+                </div>
+                <div class="battle-arena">
+                    <!-- 对手宝可梦 -->
+                    <div class="battle-opponent" id="battleOpponent">
+                        <div class="battle-sprite" id="opponentSprite">🐭</div>
+                        <div class="battle-info">
+                            <div class="battle-name" id="opponentName">野生小拉达</div>
+                            <div class="battle-hp-bar-wrap">
+                                <div class="battle-hp-bar opponent-hp" id="opponentHpBar"></div>
+                            </div>
+                            <span class="battle-hp-text" id="opponentHpText">HP: 70/70</span>
+                        </div>
+                    </div>
+                    
+                    <!-- VS 分隔 -->
+                    <div class="battle-vs">
+                        <span>⚡ VS ⚡</span>
+                    </div>
+                    
+                    <!-- 我方宝可梦 -->
+                    <div class="battle-player" id="battlePlayer">
+                        <div class="battle-info">
+                            <div class="battle-name" id="playerName">皮卡丘</div>
+                            <div class="battle-hp-bar-wrap">
+                                <div class="battle-hp-bar player-hp" id="playerHpBar"></div>
+                            </div>
+                            <span class="battle-hp-text" id="playerHpText">HP: 120/120</span>
+                        </div>
+                        <div class="battle-sprite" id="playerSprite">⚡</div>
+                    </div>
+                </div>
+
+                <!-- 战斗日志 -->
+                <div class="battle-log" id="battleLog">
+                    <p class="battle-log-entry">野生小拉达出现了！选择你的招式！</p>
+                </div>
+
+                <!-- 招式选择 -->
+                <div class="move-selector" id="moveSelector">
+                    <button class="move-btn" id="moveBtn0">
+                        <span class="move-icon">⚡</span>
+                        <span class="move-name">十万伏特</span>
+                        <span class="move-power">威力:55</span>
+                    </button>
+                    <button class="move-btn" id="moveBtn1">
+                        <span class="move-icon">💨</span>
+                        <span class="move-name">电光一闪</span>
+                        <span class="move-power">威力:30</span>
+                    </button>
+                </div>
+
+                <!-- 战后结果 (隐藏) -->
+                <div class="battle-result" id="battleResult" style="display:none;">
+                    <div class="result-icon" id="resultIcon">🎉</div>
+                    <div class="result-title" id="resultTitle">胜利！</div>
+                    <div class="result-message" id="resultMessage"></div>
+                    <button class="poke-btn primary" id="btnBattleDone">确定</button>
+                </div>
+            </div>
+
+            <!-- 选择出战宝可梦弹窗 -->
+            <div id="teamSelectOverlay" class="team-select-overlay" style="display:none;">
+                <div class="team-select-modal">
+                    <h3>🎒 选择出战宝可梦</h3>
+                    <div class="team-select-grid" id="teamSelectGrid">
+                        <!-- JS填充 -->
+                    </div>
+                    <button class="poke-btn" id="btnCancelTeam">取消</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 隐藏的文件上传input -->
+    <input type="file" id="taskPhotoInput" accept="image/*" capture="environment" style="display:none;">
+
+    <!-- 任务管理弹窗 -->
+    <div class="manage-overlay" id="taskManageOverlay" style="display:none;">
+        <div class="manage-modal">
+            <div class="manage-header">
+                <h2 id="taskManageTitle">⚙️ 管理语文任务</h2>
+                <button class="manage-close" onclick="App.closeTaskManager()">✕</button>
+            </div>
+            <div class="manage-body">
+                <div class="manage-current" id="taskManageList">
+                    <!-- JS动态填充 -->
+                </div>
+                <div class="manage-add-form">
+                    <h4>➕ 添加新任务</h4>
+                    <input type="text" id="newTaskName" placeholder="任务名称（如：背诵古诗）" maxlength="20">
+                    <input type="text" id="newTaskDesc" placeholder="任务描述" maxlength="60">
+                    <div class="day-selector" id="newTaskDays">
+                        <span class="day-label">每周哪几天做：</span>
+                        <label class="day-chip"><input type="checkbox" value="1"><span>一</span></label>
+                        <label class="day-chip"><input type="checkbox" value="2"><span>二</span></label>
+                        <label class="day-chip"><input type="checkbox" value="3"><span>三</span></label>
+                        <label class="day-chip"><input type="checkbox" value="4"><span>四</span></label>
+                        <label class="day-chip"><input type="checkbox" value="5"><span>五</span></label>
+                        <label class="day-chip"><input type="checkbox" value="6"><span>六</span></label>
+                        <label class="day-chip"><input type="checkbox" value="0"><span>日</span></label>
+                    </div>
+                    <button class="poke-btn primary" id="btnAddTask">✅ 添加任务</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 习惯管理弹窗 -->
+    <div class="manage-overlay" id="habitManageOverlay" style="display:none;">
+        <div class="manage-modal">
+            <div class="manage-header">
+                <h2>⚙️ 管理习惯</h2>
+                <button class="manage-close" onclick="App.closeHabitManager()">✕</button>
+            </div>
+            <div class="manage-body">
+                <div class="manage-current" id="habitManageList">
+                    <!-- JS动态填充 -->
+                </div>
+                <div class="manage-add-form">
+                    <h4>➕ 添加新习惯</h4>
+                    <input type="text" id="newHabitName" placeholder="习惯名称（如：每天喝8杯水）" maxlength="20">
+                    <input type="text" id="newHabitDesc" placeholder="习惯描述" maxlength="60">
+                    <div class="day-selector" id="newHabitDays">
+                        <span class="day-label">每周哪几天做：</span>
+                        <label class="day-chip"><input type="checkbox" value="1"><span>一</span></label>
+                        <label class="day-chip"><input type="checkbox" value="2"><span>二</span></label>
+                        <label class="day-chip"><input type="checkbox" value="3"><span>三</span></label>
+                        <label class="day-chip"><input type="checkbox" value="4"><span>四</span></label>
+                        <label class="day-chip"><input type="checkbox" value="5"><span>五</span></label>
+                        <label class="day-chip"><input type="checkbox" value="6"><span>六</span></label>
+                        <label class="day-chip"><input type="checkbox" value="0"><span>日</span></label>
+                    </div>
+                    <button class="poke-btn primary" id="btnAddHabit">✅ 添加习惯</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理密码弹窗 -->
+    <div class="manage-overlay" id="passwordOverlay" style="display:none;">
+        <div class="manage-modal" style="max-width:380px;">
+            <div class="manage-header">
+                <h2>🔐 家长验证</h2>
+                <button class="manage-close" onclick="App.closePassword()">✕</button>
+            </div>
+            <div class="manage-body" style="text-align:center;">
+                <p style="font-size:14px;color:#888;margin-bottom:12px;">请输入管理密码</p>
+                <input type="password" id="passwordInput" placeholder="请输入密码" style="width:100%;padding:10px 14px;border:2px solid #ddd;border-radius:10px;font-size:18px;text-align:center;margin-bottom:12px;box-sizing:border-box;font-family:inherit;" maxlength="20" autocomplete="off">
+                <p id="passwordError" style="color:var(--poke-red);font-size:13px;margin-bottom:8px;display:none;">密码错误，请重试</p>
+                <button class="poke-btn primary" onclick="App.verifyPassword()" style="width:100%;">✅ 确认</button>
+                <p style="font-size:11px;color:#bbb;margin-top:10px;">初始密码: 2018</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 完成弹窗 -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none;">
+        <div class="poke-modal" id="pokeModal">
+            <div class="modal-content" id="modalContent">
+                <!-- JS动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <footer class="poke-footer">
+        <div class="footer-left">
+            <span>🕹️ 宝可梦学习工作台 v1.0</span>
+        </div>
+        <div class="footer-center">
+            <div class="daily-quote" id="dailyQuote">"训练家，今天的努力会变成明天的力量！"</div>
+        </div>
+        <div class="footer-right">
+            <span id="clockDisplay">00:00</span>
+        </div>
+    </footer>
+
+    <!-- JS脚本 -->
+    <script src="js/data.js"></script>
+    <script src="js/speaking.js"></script>
+    <script src="js/battle.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      // 注册 Service Worker (PWA 离线支持)
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('sw.js').catch(function(e) {
+            console.log('SW registration failed:', e);
+          });
+        });
+      }
+      // 阻止双击缩放 (提升 App 手感)
+      document.addEventListener('dblclick', function(e) { e.preventDefault(); });
+      // iOS active 伪类修复
+      document.addEventListener('touchstart', function(){}, true);
+    </script>
+</body>
+</html>
