@@ -1,15 +1,15 @@
-const CACHE_NAME = 'pokemon-study-v2';
+const CACHE_NAME = 'pokemon-study-v3';
 const ASSETS = [
   './',
   './index.html',
-  './css/style.css',
-  './js/data.js',
-  './js/app.js',
-  './js/speaking.js',
-  './js/battle.js',
+  './style.css',
+  './data.js',
+  './app.js',
+  './speaking.js',
+  './battle.js',
   './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 // Install: pre-cache all core assets
